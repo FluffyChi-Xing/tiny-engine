@@ -29,10 +29,10 @@ export default {
       [META_APP.GenerateCode, META_APP.Save]
     ],
     collapse: [
-      [META_APP.Collaboration],
+      [META_APP.Collaboration, META_APP.TsSwitch],
       [META_APP.Refresh, META_APP.Fullscreen],
       [META_APP.Lang],
-      [META_APP.ViewSetting]
+      [META_APP.ViewSetting],
     ]
   }
 }

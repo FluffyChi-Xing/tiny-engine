@@ -10,12 +10,7 @@
  *
  */
 
-import { init } from './init'
-import TsSwitch from 'packages/toolbars/ts-switch';
+import { init } from './init';
 
 
-init({
-  registry: {
-    toolbars: [TsSwitch],
-  },
-})
+init();

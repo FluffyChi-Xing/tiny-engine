@@ -4,9 +4,9 @@ export default {
   type: 'toolbars',
   options: {
     icon: {
-      default: 'editor-code',
+      default: 'custom'
     },
     renderType: 'icon',
-    collapsed: true,
+    collapsed: true
   }
 }
