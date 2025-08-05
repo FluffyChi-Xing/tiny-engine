@@ -76,5 +76,7 @@ export const META_APP = {
   Container: 'engine.canvas.container',
   // 画布
   Canvas: 'engine.canvas',
-  Tutorial: 'engine.plugins.tutorial'
+  Tutorial: 'engine.plugins.tutorial',
+  // TS 支持开关
+  TsSwitch: 'engine.toolbars.ts-switch'
 }
