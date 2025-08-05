@@ -79,8 +79,9 @@ ${variableStatements.join('\n')}
 export { ${exportVariables.join(',')} }
 `
 
+      const ext = fileName.endsWith('.ts') ? 'ts' : 'js';
       return {
-        fileType: 'js',
+        fileType: ext,
         fileName,
         path,
         fileContent

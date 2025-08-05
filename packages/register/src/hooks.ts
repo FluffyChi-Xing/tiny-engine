@@ -15,7 +15,8 @@ import type {
   UsePropertyApi,
   UseResourceApi,
   UseSaveLocalApi,
-  UseTranslateApi
+  UseTranslateApi,
+  UseTypeScript,
 } from './types'
 
 export const HOOK_NAME = {
@@ -38,7 +39,8 @@ export const HOOK_NAME = {
   useNotify: 'notify',
   useCustom: 'custom',
   useMaterial: 'material',
-  useStyle: 'style'
+  useStyle: 'style',
+  useTypescript: 'typescript'
 } as const
 
 type HookName = typeof HOOK_NAME[keyof typeof HOOK_NAME]
@@ -63,7 +65,8 @@ const hooksState = {
   [HOOK_NAME.useModal]: {},
   [HOOK_NAME.useMaterial]: {},
   [HOOK_NAME.useStyle]: {},
-  [HOOK_NAME.useCustom]: {} // 自定义
+  [HOOK_NAME.useCustom]: {},// 自定义
+  [HOOK_NAME.useTypescript]: {},
 }
 
 const getHook = (hookName: HookName, args: any[]) => {
@@ -93,6 +96,7 @@ export const useNotify = (...args: NotifyParams): NotifyResult => getHook(HOOK_N
 export const useMaterial = (...args: any[]): UseMaterialApi => getHook(HOOK_NAME.useMaterial, args)
 export const useStyle = (...args: any[]) => getHook(HOOK_NAME.useStyle, args)
 export const useCustom = (...args: any[]) => getHook(HOOK_NAME.useCustom, args)
+export const useTypescript = (...args: any[]): UseTypeScript => getHook(HOOK_NAME.useTypescript, args)
 
 export function initHook(
   hookName: HookName,

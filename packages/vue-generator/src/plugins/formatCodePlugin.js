@@ -19,7 +19,9 @@ function formatCode(options = {}) {
     css: 'css',
     less: 'less',
     html: 'html',
-    vue: 'vue'
+    vue: 'vue',
+    ts: 'babel-ts',
+    tsx: 'babel-ts'
   }
 
   const mergedOption = mergeOptions(defaultOption, options)

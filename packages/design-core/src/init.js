@@ -53,6 +53,7 @@ const defaultLifeCycles = {
     initHook(HOOK_NAME.useEnv, import.meta.env)
     initHook(HOOK_NAME.useNotify, Notify, { useDefaultExport: true })
     initHook(HOOK_NAME.useModal, Modal)
+    initHook(HOOK_NAME.useTypescript)
 
     const theme = localStorage.getItem(`tiny-engine-theme-${appId}`) || config.theme || 'light'
 

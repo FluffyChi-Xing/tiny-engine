@@ -9,10 +9,11 @@
 
 <script lang="ts">
   import { ref } from 'vue';
-  import { useMessage } from '@opentiny/tiny-engine-meta-register'
+  import { useMessage, useTypescript } from '@opentiny/tiny-engine-meta-register'
   import { ToolbarBase } from '@opentiny/tiny-engine-common';
 
   const { publish } = useMessage();
+  const { supportState } = useTypescript();
 
   export default {
     components: {
@@ -29,7 +30,8 @@
       const isSupportTs = ref(false);
 
       const supportTs = () => {
-        console.log('ts support event triggered the state is: ', globalState);
+        isSupportTs.value = !isSupportTs.value;
+        supportState.isOn = isSupportTs.value; // 将支持状态管理在 useTypescript 中
         // 发布 ts-support 事件，通知相关组件处理是否支持 ts
         if (isSupportTs.value) {
           // 发布 ts-on 事件

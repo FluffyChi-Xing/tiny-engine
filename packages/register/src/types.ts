@@ -11,6 +11,7 @@ import type { BreadcrumbService } from '@opentiny/tiny-engine-toolbar-breadcrumb
 import type { SaveLocalService } from '@opentiny/tiny-engine-toolbar-generate-code'
 import type { HistoryService } from '@opentiny/tiny-engine-toolbar-redoundo'
 import type { Modal, Notify } from '@opentiny/tiny-engine-common'
+import type { TypeScriptSupportService } from '@/toolbars/ts-switch/src/composable'
 
 export type UseCanvasApi = ReturnType<typeof useCanvasApi>
 export type UseLayoutApi = typeof LayoutService['apis']
@@ -32,6 +33,7 @@ export type UsePropertyApi = typeof PropertyService['apis']
 export type UseBreadcrumbApi = typeof BreadcrumbService['apis']
 export type UseSaveLocalApi = typeof SaveLocalService['apis']
 export type UseHistoryApi = typeof HistoryService['apis']
+export type UseTypeScript = typeof TypeScriptSupportService['apis'];
 
 export type UseModalApi = typeof Modal
 export type NotifyParams = Parameters<typeof Notify>

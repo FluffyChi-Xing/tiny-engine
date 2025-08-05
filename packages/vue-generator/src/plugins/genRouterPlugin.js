@@ -133,8 +133,9 @@ function genRouterPlugin(options = {}) {
 
       const routeSnippets = `const routes = ${resultStr}`
 
+      const ext = fileName.endsWith('.ts') ? 'ts' : 'js';
       const res = {
-        fileType: 'js',
+        fileType: ext,
         fileName,
         path,
         fileContent: `${importSnippet}\n ${routeSnippets} \n ${exportSnippet}`

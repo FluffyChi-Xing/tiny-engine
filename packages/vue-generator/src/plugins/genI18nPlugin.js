@@ -51,7 +51,7 @@ ${importStatements.join('\n')}
 export default { ${langs.join(',')} }`
       })
 
-      // 生成 index.js 入口文件
+      // 生成 index.js 入口文件 或 index.ts
       res.push({
         fileName: entryFileName,
         path,

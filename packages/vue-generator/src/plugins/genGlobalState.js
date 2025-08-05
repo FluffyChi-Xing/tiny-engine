@@ -1,4 +1,7 @@
 import { mergeOptions } from '../utils/mergeOptions'
+import { useTypescript } from '@opentiny/tiny-engine-meta-register';
+
+const { supportState } = useTypescript();
 
 const defaultOption = {
   fileName: '',
@@ -75,20 +78,39 @@ function genDependenciesPlugin(options = {}) {
            actions: { ${actionExpressions} }
          })
         `
-        res.push({
-          fileType: 'js',
-          fileName: `${id}.js`,
-          path,
-          fileContent: storeFiles
-        })
+        // 支持 ts 文件生成
+        if (supportState.isOn) {
+          res.push({
+            fileType: 'ts',
+            fileName: `${id}.ts`,
+            path,
+            fileContent: storeFiles
+          })
+        } else {
+          res.push({
+            fileType: 'js',
+            fileName: `${id}.js`,
+            path,
+            fileContent: storeFiles
+          })
+        }
       }
 
-      res.push({
-        fileType: 'js',
-        fileName: 'index.js',
-        path,
-        fileContent: ids.map((item) => `export { ${item} } from './${item}'`).join('\n')
-      })
+      if (supportState.isOn) {
+        res.push({
+          fileType: 'ts',
+          fileName: 'index.ts',
+          path,
+          fileContent: ids.map((item) => `export { ${item} } from './${item}'`).join('\n')
+        })
+      } else {
+        res.push({
+          fileType: 'js',
+          fileName: 'index.js',
+          path,
+          fileContent: ids.map((item) => `export { ${item} } from './${item}'`).join('\n')
+        })
+      }
 
       return res
     }
